@@ -28,5 +28,5 @@ curl -sf "http://127.0.0.1:8000/vr/snapshot?top_movers=3&include_sandbox=false" 
 import json, sys
 d = json.load(sys.stdin)
 sec = d.get("security") or {}
-print(f"[SOVEREIGN STACK HEALTH] market={d.get(\"market_phase\")} | vault={d.get(\"vault_status\")} | scan={d.get(\"scan_status\")} | kill_switch={sec.get(\"kill_switch_active\")} | nodes_healthy={sec.get(\"nodes_healthy\")} | findings={sec.get(\"packaged_findings_count\")}")
+print("[SOVEREIGN STACK HEALTH] market=%s | vault=%s | scan=%s | kill_switch=%s | nodes_healthy=%s | findings=%s" % (d.get("market_phase"), d.get("vault_status"), d.get("scan_status"), sec.get("kill_switch_active"), sec.get("nodes_healthy"), sec.get("packaged_findings_count")))
 '
