@@ -1,0 +1,14 @@
+
+# Secrets, environments, and logs
+.env
+*.pem
+conf/
+did.bin
+vault/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.log
+*.log.*
+.DS_Store
+archive/

@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-11-29T00:12:17Z",
+  "orchestration": {
+    "active_anchor": "Destiny_Howard_1999",
+    "nexus_state_log": "/Users/milord081597/projects/sovereign_node/sovereign_node/node_03_nexus/energy_pool/nexus_state.log",
+    "latest_nexus_output": "[ TIMESTAMP: 2026-11-28 19:09:34 | S1: ONLINE | S2: ONLINE | SYNC: 100% ]",
+    "vrp_report": "/Users/milord081597/projects/sovereign_node/sovereign_node/VRP_INCIDENT_REPORT.md",
+    "vrp_report_sha256": "7c8e4de5cde587323802abadefad54e529fd1462b8d5c4e86e67a96704763815"
+  },
+  "discovery_cisa": {
+    "summary_file": "/Users/milord081597/security/cisa_recovery/drive_cisa/Case_114219_Primary_Evidence/non_ghs_hosts_summary.json",
+    "summary_sha256": "7a99e17b0ba3ee7fde5774f83a184cd23c6e24bd6c5deec3039dee8f9f244f40",
+    "total_non_ghs_hosts": 175,
+    "parent_suffix_count": 90,
+    "top_suffixes": [
+      {
+        "suffix": "client-channel.google.com",
+        "count": 29
+      },
+      {
+        "suffix": "corp.google.com",
+        "count": 14
+      },
+      {
+        "suffix": "docs.google.com",
+        "count": 13
+      },
+      {
+        "suffix": "cloud.google.com",
+        "count": 10
+      },
+      {
+        "suffix": "l.google.com",
+        "count": 7
+      },
+      {
+        "suffix": "sandbox.google.com",
+        "count": 7
+      },
+      {
+        "suffix": "clients6.google.com",
+        "count": 6
+      },
+      {
+        "suffix": "adz.google.com",
+        "count": 3
+      }
+    ]
+  },
+  "discovery_dns": {
+    "summary_md": "/Users/milord081597/security/public_showcase/logs/parsed/dns_summary_20261128.md",
+    "summary_md_sha256": "d84754fcd48c4f2fd1489035e980f95e254ef51449d04b8757c5f3f570b470d3",
+    "manifest": "/Users/milord081597/security/public_showcase/logs/parsed/sha256_manifest_20261128.txt",
+    "manifest_sha256": "165656bcfa6a68a2c7456b6aaa3d38d4b856472ee65e5690e5515384c1f40396",
+    "captured_domains_count": 11
+  },
+  "redaction_engine_ready": true
+}

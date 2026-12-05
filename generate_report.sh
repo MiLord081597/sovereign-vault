@@ -39,5 +39,14 @@ Successfully engineered a highly available, self-healing Tri-Node Grid architect
 *   Cross-reference session hijacking vectors with active MSRC dockets.
 DOC
 
+
+echo "[*] Appending verified DNS & prefix telemetry..."
+if python3 "$(dirname "$0")/dns_evidence_bridge.py" markdown >> "$REPORT_FILE"; then
+    shasum -a 256 "$REPORT_FILE" > "${REPORT_FILE}.sha256"
+    echo "[+] Report checksum written: ${REPORT_FILE}.sha256"
+else
+    echo "[-] Warning: DNS evidence bridge verification failed; skipping DNS section."
+fi
+
 echo "[+] Report successfully generated: $REPORT_FILE"
 echo "====================================="

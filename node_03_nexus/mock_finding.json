@@ -1,0 +1,7 @@
+[
+  {
+    "Source": "aws.securityhub",
+    "DetailType": "Security Hub Findings - Imported",
+    "Detail": "{\"findings\": [{\"Title\": \"[BAXTER-TEST] Sovereign Node Unauthorized Access Simulation\", \"Severity\": {\"Label\": \"CRITICAL\"}, \"Description\": \"Synthetic threat to test the ingestion pipeline.\", \"Remediation\": {\"Recommendation\": {\"Url\": \"https://github.com/MiLord081597/sovereign-vault\"}}, \"Resources\": [{\"Id\": \"arn:aws:iam::680692181141:user/terraform-admin\"}]}]}"
+  }
+]
