@@ -1,8 +1,11 @@
-name: Deploy to ECS
+name: Sovereign Vault CI
 
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
 
@@ -10,22 +13,41 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
+        uses: actions/checkout@v4
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
+          python-version: "3.11"
 
-      - name: Deploy to Amazon ECS
+      - name: Validate repository files
         run: |
-          aws ecs update-service --cluster sovereign-node-cluster --service sovereign-node-service --force-new-deployment
-# Update
+          python - <<'PY'
+          import json
+          import py_compile
+          from pathlib import Path
+
+          root = Path(".")
+          for p in root.rglob("*.json"):
+              if ".git" in p.parts:
+                  continue
+              json.loads(p.read_text(encoding="utf-8"))
+          for p in root.rglob("*.py"):
+              if ".git" in p.parts:
+                  continue
+              py_compile.compile(str(p), doraise=True)
+          print("Sovereign Vault syntax and JSON validation passed.")
+          PY
+
+      - name: Run pytest if tests exist
+        run: |
+          if [ -d "tests" ]; then
+            pip install -q pytest
+            pytest -q
+          else
+            echo "No tests/ directory present; skipping pytest."
+          fi
