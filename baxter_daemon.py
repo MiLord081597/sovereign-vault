@@ -1,17 +1,18 @@
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path.home() / 'projects/baxter_trading'))
-from baxter_guardrails import GuardrailTripped, TradingGuardrails, load_portfolio_secrets
+from baxter_guardrails import TradingGuardrails, load_portfolio_secrets
 from baxter_journal import BaxterJournal
 
 guardrails = TradingGuardrails.from_env_and_args(live_flag=False)
-from pathlib import Path
+import json
 import os
 import sys
 import time
-import urllib.request
-import json
 import uuid
+from pathlib import Path
+
 from webull.core.client import ApiClient
 from webull.trade.trade_client import TradeClient
 
@@ -36,7 +37,7 @@ try:
     if not app_key or not app_secret:
         raise KeyError(f"Missing Webull credentials in secret keys: {list(creds.keys())}")
     print("[+] Credential Integration: SUCCESS (Vault/GCP loaded)")
-except Exception as e:
+except (RuntimeError, ValueError, KeyError, OSError) as e:
     print(f"[-] Credential Integration Error: {e}")
     sys.exit(1)
 
@@ -58,9 +59,9 @@ try:
     if not paper_account_id and accounts_data:
         paper_account_id = accounts_data[0].get('account_id')
 
-    print(f"[+] Webull Trade Client Initialized.")
+    print("[+] Webull Trade Client Initialized.")
     print(f"[+] Active Account ID Resolved: {paper_account_id}\n")
-except Exception as e:
+except (RuntimeError, ValueError, KeyError, AttributeError, OSError) as e:
     print(f"[-] Webull Client Setup Error: {e}")
     sys.exit(1)
 
@@ -91,6 +92,7 @@ def calculate_indicators(prices):
 def fetch_price_history(ticker):
     try:
         import re
+
         import requests
         if not re.fullmatch(r"[A-Za-z0-9.-]{1,12}", str(ticker)):
             return None
@@ -100,7 +102,7 @@ def fetch_price_history(ticker):
         data = response.json()
         prices = data['chart']['result'][0]['indicators']['quote'][0]['close']
         return [p for p in prices if p is not None]
-    except Exception:
+    except (KeyError, IndexError, TypeError, ValueError, OSError):
         return None
 
 # Main Execution Loop for Full Watchlist Fractional Deployment
@@ -147,7 +149,7 @@ if __name__ == "__main__":
                             break
                 if available_cash > 0.0:
                     break
-        except Exception as cash_err:
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as cash_err:
             print(f"[!] Could not read live balance (defaulting to $0.00): {cash_err}")
             available_cash = 0.0
 
@@ -164,7 +166,7 @@ if __name__ == "__main__":
             risk_multiplier = max(0.0, min(1.0, raw_mult))
             blocked_symbols.update(str(s).upper() for s in ov.get("blocked_symbols", []))
             print(f"[*] Loaded regime overrides: regime={regime_label}, risk_multiplier={risk_multiplier}, blocked_count={len(blocked_symbols)}")
-        except Exception as ov_err:
+        except (OSError, ValueError, KeyError, TypeError) as ov_err:
             print(f"[!] Failed reading {overrides_path}: {ov_err}")
 
     market_candidates_path = Path.home() / "projects/baxter_trading/conf/market_candidates.json"
@@ -177,7 +179,7 @@ if __name__ == "__main__":
             if mc_tickers:
                 scan_universe = mc_tickers
                 scan_source = f"Whole-Market Screener ({mc.get('matched_count', len(mc_tickers))} matches / {mc.get('scanned_count', '?')} US tickers)"
-        except Exception as mc_err:
+        except (OSError, ValueError, KeyError, TypeError) as mc_err:
             print(f"[!] Could not load market_candidates.json ({mc_err}); using fallback watchlist")
 
     deploy_amount = round(available_cash * risk_multiplier, 2)
@@ -281,7 +283,7 @@ if __name__ == "__main__":
                     payload={"regime": regime_label, "risk_multiplier": risk_multiplier, "orders": new_orders},
                     response=resp_data,
                 )
-            except Exception as order_err:
+            except (RuntimeError, ValueError, KeyError, TypeError, OSError) as order_err:
                 guardrails.record_error()
                 print(f"[-] Order Dispatch Error: {order_err}")
                 journal.record_execution(

@@ -1,8 +1,6 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-import pandas as pd
-import yfinance as yf
 
 app = FastAPI(title="Baxter Brain Sovereign API")
 

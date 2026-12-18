@@ -61,7 +61,7 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "verify"
     try:
         data = load_verified_evidence()
-    except Exception as exc:
+    except (OSError, ValueError, KeyError) as exc:
         print(f"[-] DNS evidence verification failed: {exc}", file=sys.stderr)
         sys.exit(1)
 

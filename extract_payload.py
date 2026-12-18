@@ -1,5 +1,5 @@
-import time
 import json
+import time
 
 print("=====================================")
 print(" BAXTER BRAIN: PAYLOAD EXTRACTION    ")
