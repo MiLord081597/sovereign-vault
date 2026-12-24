@@ -1,5 +1,5 @@
 storage "file" {
-  path = "/Users/milord081597/sovereign_node/vault/data"
+  path = "/Users/dartangyn/projects/sovereign-vault/data"
 }
 
 listener "tcp" {
