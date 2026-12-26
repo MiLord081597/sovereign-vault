@@ -103,7 +103,7 @@ def get_portfolio_credentials(client: hvac.Client | None = None) -> dict[str, st
     missing = [key for key in required_keys if not str(secret_data.get(key, "")).strip()]
     if missing:
         raise VaultSecretError(
-            f"Missing keys in secret/data/portfolio: {', '.join(missing)}"
+            f"Missing keys in secret/data/webull: {', '.join(missing)}"
         )
 
     return {

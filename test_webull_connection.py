@@ -10,12 +10,14 @@ from webull.trade.trade_client import TradeClient
 try:
     creds = load_portfolio_secrets()
     app_key = (
-        creds.get("webull_api_key")
+        creds.get("app_key")
+        or creds.get("webull_api_key")
         or creds.get("webull_app_key")
         or creds.get("WEBULL_APP_KEY")
     )
     app_secret = (
-        creds.get("webull_api_secret")
+        creds.get("app_secret")
+        or creds.get("webull_api_secret")
         or creds.get("webull_secret")
         or creds.get("WEBULL_APP_SECRET")
     )
