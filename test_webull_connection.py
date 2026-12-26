@@ -1,3 +1,6 @@
+import os, sys, pytest
+if 'pytest' in sys.modules and not os.environ.get('RUN_LIVE_WEBULL_TESTS'):
+    pytest.skip('Skipping live Webull credential test during pytest collection', allow_module_level=True)
 import sys
 from pathlib import Path
 
