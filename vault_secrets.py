@@ -6,7 +6,7 @@ from typing import Any
 
 import hvac
 
-DEFAULT_VAULT_ADDR = "http://127.0.0.1:8200"
+DEFAULT_VAULT_ADDR = "http://127.0.0.1:8300"
 DEFAULT_VAULT_MOUNT = "secret"
 DEFAULT_TOKEN_PATH = "~/.vault-token"
 

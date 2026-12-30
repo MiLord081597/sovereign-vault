@@ -3,9 +3,9 @@ storage "file" {
 }
 
 listener "tcp" {
-  address     = "127.0.0.1:8200"
+  address     = "127.0.0.1:8300"
   tls_disable = "true"
 }
 
-api_addr = "http://127.0.0.1:8200"
+api_addr = "http://127.0.0.1:8300"
 ui = true
