@@ -9,7 +9,7 @@
   "rules": [
     {
       "id": "no-hardcoded-secrets-or-leaked-logs",
-      "rule": "Never commit hardcoded API keys, tokens, shared secrets, or print/log slices or raw values of credentials. All secrets must be injected at runtime from HashiCorp Vault (127.0.0.1:8200) or environment variables and fail closed if unset.",
+      "rule": "Never commit hardcoded API keys, tokens, shared secrets, or print/log slices or raw values of credentials. All secrets must be injected at runtime from HashiCorp Vault (127.0.0.1:8300) or environment variables and fail closed if unset.",
       "severity": "high"
     },
     {
