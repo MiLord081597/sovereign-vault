@@ -2,9 +2,10 @@
 import hashlib
 import json
 import sys
+import os
 from pathlib import Path
 
-SHOWCASE_PARSED = Path("~/security/public_showcase/logs/parsed")
+SHOWCASE_PARSED = Path(os.environ.get("DNS_EVIDENCE_DIR", Path.home() / "security/public_showcase/logs/parsed")).expanduser()
 MANIFEST = SHOWCASE_PARSED / "sha256_manifest_20261128.txt"
 MANIFEST_SHA = SHOWCASE_PARSED / "sha256_manifest_20261128.txt.sha256"
 SUMMARY_MD = SHOWCASE_PARSED / "dns_summary_20261128.md"
