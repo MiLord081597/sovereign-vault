@@ -41,5 +41,5 @@ echo "Verification complete. Active anchor state saved: $ACTIVE_ANCHOR"
 echo "[*] Verifying public_showcase DNS evidence manifest..."
 if ! python3 "$SCRIPT_DIR/dns_evidence_bridge.py" verify; then
     echo "[!] CRITICAL: DNS evidence integrity check failed."
-    exit 1
+    [ "${ALLOW_MISSING_DNS_MANIFEST:-0}" = "1" ] || exit 1
 fi

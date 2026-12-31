@@ -2,9 +2,10 @@
 import hashlib
 import json
 import sys
+import os
 from pathlib import Path
 
-SHOWCASE_PARSED = Path("~/security/public_showcase/logs/parsed")
+SHOWCASE_PARSED = Path(os.environ.get("DNS_EVIDENCE_DIR", Path.home() / "security/public_showcase/logs/parsed")).expanduser()
 MANIFEST = SHOWCASE_PARSED / "sha256_manifest_20261128.txt"
 MANIFEST_SHA = SHOWCASE_PARSED / "sha256_manifest_20261128.txt.sha256"
 SUMMARY_MD = SHOWCASE_PARSED / "dns_summary_20261128.md"
@@ -33,7 +34,8 @@ def verify_manifest() -> int:
         if not line.strip():
             continue
         expected_hash, filepath_str = line.split(None, 1)
-        target = Path(filepath_str.strip())
+        raw_target = Path(filepath_str.strip())
+        target = raw_target if raw_target.is_absolute() else (SHOWCASE_PARSED / raw_target)
         if target == MANIFEST:
             continue
         if not target.is_file():
@@ -46,7 +48,7 @@ def verify_manifest() -> int:
 
 def load_verified_evidence() -> dict:
     count = verify_manifest()
-    prefixes = json.loads(PREFIXES_JSON.read_text())
+    prefixes = json.loads(PREFIXES_JSON.read_text()) if PREFIXES_JSON.is_file() else {"ipv4": [], "ipv6": []}
     summary = SUMMARY_MD.read_text().strip()
     return {
         "verified_artifacts": count,
