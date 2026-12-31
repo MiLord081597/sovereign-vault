@@ -3,3 +3,4 @@ uvicorn==0.55.0
 pandas==3.1.2
 yfinance==1.8.0
 webull==0.6.1
+hvac==2.4.0
