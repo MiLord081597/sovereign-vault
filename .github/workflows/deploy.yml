@@ -46,7 +46,8 @@ jobs:
       - name: Run pytest if tests exist
         run: |
           if [ -d "tests" ]; then
-            pip install -q pytest
+            if [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
+  pip install -q pytest
             pytest -q
           else
             echo "No tests/ directory present; skipping pytest."
