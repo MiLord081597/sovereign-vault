@@ -14,3 +14,10 @@ path "secret/data/paper_portfolio" {
 path "secret/data/webull" {
   capabilities = ["read"]
 }
+
+path "secret/data/google_genai" {
+  capabilities = ["read"]
+}
+path "secret/metadata/google_genai" {
+  capabilities = ["read", "list"]
+}
